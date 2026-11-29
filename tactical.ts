@@ -24,7 +24,8 @@ const free = (o: Observation, x: number, z: number) =>
   x >= 0 && x <= 24 && z >= 0 && z <= 24 && !o.blocks.some((b) => b.x === x && b.z === z && b.until > o.tick);
 export const threatened = (o: Observation) =>
   o.self.x === o.hazard.x && o.hazard.activeUntil > o.tick && o.hazard.warnUntil - o.tick <= 16;
-function pulseClear(o: Observation) {
+/** True when no wall stands between us and the opponent. Disrupt needs this line to be clear. */
+export function pulseClear(o: Observation) {
   const a = o.self,
     b = o.opponent,
     n = Math.max(Math.abs(a.x - b.x), Math.abs(a.z - b.z));
@@ -133,6 +134,26 @@ function route(o: Observation, target: Point, radius = 1): [number, number] {
     }
   }
   return [0, 0];
+}
+/** Walk toward a point, Dashing when far. Never harvests, banks or attacks: use it to follow or wait. */
+export function travel(o: Observation, target: Point, radius = 1): Action {
+  const a: Action = { seq: o.tick, observedTick: o.tick, dx: 0, dz: 0, slot: 1, activate: false };
+  if (!alive(o) || distance(o.self, target) <= radius) return a;
+  [a.dx, a.dz] = route(o, target, radius);
+  if (distance(o.self, target) > radius + 2 && ready(o, 2) && (a.dx || a.dz)) {
+    let x = o.self.x,
+      z = o.self.z;
+    for (let i = 0; i < 3; i++) {
+      if (!free(o, x + a.dx, z + a.dz)) break;
+      x += a.dx;
+      z += a.dz;
+    }
+    if (x !== o.hazard.x || o.hazard.activeUntil <= o.tick) {
+      a.slot = 2;
+      a.activate = true;
+    }
+  }
+  return a;
 }
 export function scriptedChoice(o: Observation): Tactic {
   if (
