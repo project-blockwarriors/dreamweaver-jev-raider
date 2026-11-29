@@ -24,7 +24,22 @@ So a hunt has a time limit. If ten seconds pass with no crystal spilled, the Rai
 
 An opponent that walls off or steps away while its Ward is down is hard to hit. The Collector has a switch for exactly that.
 
-## Results so far
+## On the real arena
+
+Two three-minute Minecraft matches with live Jev calls, one with each agent on each side. Dream Relay 0.6, seed 809.
+
+| Lime | Cyan | Score | Replay |
+| --- | --- | ---: | --- |
+| Jev Collector | Jev Raider | 240–225 | [Watch](https://mcpanel.blockwarriors.ai/dreamweaver/?replay=strategy-matchup-20261129-0#Arena) |
+| Jev Raider | Jev Collector | 245–240 | [Watch](https://mcpanel.blockwarriors.ai/dreamweaver/?replay=strategy-matchup-20261129-1#Arena) |
+
+The raid did not complete in either game. The Raider started three Disrupts in total and all three were blocked: two by Ward, one by a wall (first replay, 1:02 and 1:06). No crystal was stolen.
+
+Its points came from harvesting. In each game it banked three 35-point loads from the north cache, which the Collector never took, and that is what won the second game.
+
+Open **Bot decisions** under a replay to see what Jev answered for each side. Two games do not show which strategy is stronger.
+
+## In simulation
 
 | Collector setting | Collector mean | Raider mean | Raider wins | Crystals the Raider spilled |
 | --- | ---: | ---: | ---: | ---: |
