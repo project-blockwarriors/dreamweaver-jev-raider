@@ -1,0 +1,106 @@
+{
+  "type": "observation",
+  "observation": {
+    "protocol": "dreamweaver.v4",
+    "ruleset": "dream-relay.0.6",
+    "matchId": "local-protocol-check",
+    "tick": 20,
+    "duration": 3600,
+    "status": "running",
+    "self": {
+      "seat": 0,
+      "x": 2,
+      "z": 12,
+      "health": 3,
+      "cargo": 0,
+      "flux": 3,
+      "score": 0,
+      "wardUntil": 0,
+      "cooldowns": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "respawnUntil": 0,
+      "recoveryUntil": 0,
+      "depositUntil": 0,
+      "facingX": 1,
+      "facingZ": 0
+    },
+    "opponent": {
+      "seat": 1,
+      "x": 22,
+      "z": 12,
+      "health": 3,
+      "cargo": 0,
+      "flux": 3,
+      "score": 0,
+      "wardUntil": 0,
+      "cooldowns": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "respawnUntil": 0,
+      "recoveryUntil": 0,
+      "depositUntil": 0,
+      "facingX": -1,
+      "facingZ": 0
+    },
+    "beacon": {
+      "x": 12,
+      "z": 12,
+      "multiplier": 1,
+      "depositTicks": 24,
+      "fullLoadBonus": 5
+    },
+    "nodes": [
+      {
+        "x": 4,
+        "z": 4,
+        "readyAt": 0,
+        "yield": 2,
+        "replenishTicks": 160
+      },
+      {
+        "x": 20,
+        "z": 20,
+        "readyAt": 0,
+        "yield": 2,
+        "replenishTicks": 160
+      },
+      {
+        "x": 4,
+        "z": 20,
+        "readyAt": 0,
+        "yield": 2,
+        "replenishTicks": 160
+      },
+      {
+        "x": 20,
+        "z": 4,
+        "readyAt": 0,
+        "yield": 2,
+        "replenishTicks": 160
+      },
+      {
+        "x": 12,
+        "z": 4,
+        "readyAt": 300,
+        "yield": 3,
+        "replenishTicks": 900
+      }
+    ],
+    "hazard": {
+      "x": -1,
+      "warnUntil": 0,
+      "activeUntil": 0
+    },
+    "blocks": [],
+    "loot": []
+  }
+}
